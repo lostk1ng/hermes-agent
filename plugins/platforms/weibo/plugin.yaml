@@ -1,0 +1,42 @@
+name: weibo
+label: Weibo
+kind: platform
+version: 1.0.0
+description: >
+  Weibo (微博) direct-message platform adapter for Hermes Agent Gateway.
+  Connects to the Weibo Open IM WebSocket API to receive and send DMs in
+  real time. Supports automatic token refresh, exponential-backoff reconnect,
+  and heartbeat keepalive.
+author: Hermes Agent contributors
+requires_env:
+  - name: WEIBO_APP_ID
+    description: "Weibo Open Platform App ID (App Key)"
+    prompt: "Weibo App ID (App Key)"
+    url: "https://open.weibo.com/"
+    password: false
+  - name: WEIBO_APP_SECRET
+    description: "Weibo Open Platform App Secret"
+    prompt: "Weibo App Secret"
+    url: "https://open.weibo.com/"
+    password: true
+optional_env:
+  - name: WEIBO_HOME_CHANNEL
+    description: "Default Weibo UID for cron / notification delivery"
+    prompt: "Home Weibo UID (or empty)"
+    password: false
+  - name: WEIBO_ALLOWED_USERS
+    description: "Comma-separated Weibo UIDs allowed to interact with the bot"
+    prompt: "Allowed Weibo UIDs (comma-separated)"
+    password: false
+  - name: WEIBO_ALLOW_ALL_USERS
+    description: "Allow any Weibo user to interact with the bot (dev only — disables allowlist)"
+    prompt: "Allow all users? (true/false)"
+    password: false
+  - name: WEIBO_WS_ENDPOINT
+    description: "Override the Weibo Open IM WebSocket endpoint URL"
+    prompt: "WebSocket endpoint URL"
+    password: false
+  - name: WEIBO_TOKEN_ENDPOINT
+    description: "Override the Weibo Open IM token endpoint URL"
+    prompt: "Token endpoint URL"
+    password: false
